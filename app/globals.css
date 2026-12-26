@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #00a67e;
+  --color-ink: #1f2340;
+  --color-background: #f7f8fa;
+  --color-card: #ffffff;
+  --color-warning: #b7791f;
+  --color-danger: #c53030;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: #eceef4;
+  color: var(--color-ink);
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 639px) {
+  html,
+  body {
+    background-color: var(--color-background);
+  }
+}
+
+/* Custom range slider */
+input[type="range"].pakka-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].pakka-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 2px 6px rgba(31, 35, 64, 0.18);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].pakka-slider::-webkit-slider-thumb:active {
+  transform: scale(1.08);
+}
+
+input[type="range"].pakka-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 2px 6px rgba(31, 35, 64, 0.18);
+  cursor: pointer;
+}
+
+input[type="range"].pakka-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+input[type="range"].pakka-slider:disabled::-webkit-slider-thumb {
+  border-color: #9aa0b8;
+  cursor: not-allowed;
+}
+
+/* Hide scrollbars inside phone frame cleanly */
+.pakka-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.pakka-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pakka-scroll::-webkit-scrollbar-thumb {
+  background: rgba(31, 35, 64, 0.14);
+  border-radius: 9999px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
